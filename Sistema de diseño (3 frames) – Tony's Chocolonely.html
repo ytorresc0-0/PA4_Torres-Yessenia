@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sistema de diseño – Tony's Chocolonely</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Zilla+Slab:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E4002B;--redh:#C20024;--redp:#9B0020;--blue:#1E4FC4;--blueh:#173D9A;--yel:#FFC72C;--pink:#FFA3C0;--org:#FF6A13;--dark:#2B1A12;--cream:#FFF6E8;--mut:#6B5A50;--stage:#efe6d8;--stagei:#2B1A12;
+--H:'Alfa Slab One','Rockwell Extra Bold',Georgia,serif;--T:'Zilla Slab',Rockwell,Georgia,serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--stage:#1a110c;--stagei:#FFF6E8;color-scheme:dark}}
+:root[data-theme="dark"]{--stage:#1a110c;--stagei:#FFF6E8;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--stage);color:var(--dark);font:400 16px/24px var(--T)}
+a{color:inherit}
+.bt{display:inline-block;min-height:48px;font:400 16px/20px var(--H);padding:13px 24px;border-radius:999px;border:3px solid var(--red);background:var(--red);color:#fff;text-decoration:none;cursor:pointer;text-align:center;transition:background .2s ease,transform .2s ease,box-shadow .2s ease,color .2s ease}
+.bt:hover,.bt.h{background:var(--redh);border-color:var(--redh);transform:translateY(-2px);box-shadow:0 4px 0 var(--dark)}
+.bt:active,.bt.p{background:var(--redp);border-color:var(--redp);transform:scale(.97);box-shadow:none}
+.bt:focus-visible,.bt.f{outline:3px solid var(--blue);outline-offset:3px}
+.bt.s{background:transparent;color:var(--red)}.bt.s:hover,.bt.s.h{background:var(--red);color:#fff}
+.bt.y{background:var(--yel);border-color:var(--yel);color:var(--dark)}.bt.y:hover,.bt.y.h{background:var(--org);border-color:var(--org);color:#fff}
+.bt.d,.bt[disabled]{background:#d8cdc2;border-color:#d8cdc2;color:#7b6c62;cursor:not-allowed;transform:none;box-shadow:none}
+.bt.blk{display:block;width:100%;margin-top:14px}
+.lk{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px;transition:color .2s}
+.lk:hover,.lk.h{color:var(--red);text-decoration-thickness:3px}
+.lk:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:3px}
+.bar{--c:var(--red);--t:#fff;aspect-ratio:3/5;border-radius:10px;background-color:var(--c);color:var(--t);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center;border:3px solid var(--dark);overflow:hidden;background-image:linear-gradient(#0002 2px,transparent 2px),linear-gradient(90deg,#0002 2px,transparent 2px);background-size:34% 25%;transition:transform .3s ease}
+.bar b{font:400 20px/22px var(--H)}.bar span{font:600 12px/15px var(--T);margin-top:4px}
+.pc{background:#fff;border:3px solid var(--dark);border-radius:14px;padding:10px;text-decoration:none;color:var(--dark);display:block;transition:transform .2s ease,box-shadow .2s ease}
+.pc:hover,.pc.h{transform:translateY(-4px);box-shadow:0 6px 0 var(--dark)}.pc:hover .bar,.pc.h .bar{transform:scale(1.05)}
+.pc .bar{aspect-ratio:4/5;margin-bottom:8px}.pc b{font:700 16px/20px var(--T);display:block}.pc small{color:var(--mut);display:block;font-size:13px;line-height:17px}.pc .pr{font:400 16px/22px var(--H);color:var(--red);margin-top:4px}
+.cat{--c:var(--red);--t:#fff;border-radius:14px;padding:16px 14px;min-height:130px;background:var(--c);color:var(--t);border:3px solid var(--dark);text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .2s ease,box-shadow .2s ease}
+.cat:hover,.cat.h{transform:translateY(-4px);box-shadow:0 6px 0 var(--dark)}.cat b{font:400 20px/24px var(--H)}.cat span{font:600 13px/17px var(--T)}
+.f{display:block;margin:14px 0}.f span{display:block;font:600 14px/18px var(--T);margin-bottom:4px}
+.f input,.in{width:100%;font:400 16px/24px var(--T);padding:11px 14px;border:3px solid var(--dark);border-radius:12px;background:#fff;color:var(--dark);transition:border-color .2s,box-shadow .2s}
+.f input:hover,.in:hover{border-color:var(--blue)}.f input:focus,.in:focus,.in.fc{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px #1E4FC444}
+.in.er{border-color:var(--red)}.in.ds{background:#e8e0d8;color:#8b7c72;border-color:#cfc4bb}
+.chip{display:inline-block;padding:6px 14px;border:3px solid var(--dark);border-radius:999px;font:600 14px/18px var(--T);background:#fff;margin:0 6px 6px 0;text-decoration:none;color:var(--dark);transition:background .2s}
+.chip:hover,.chip.on{background:var(--yel)}
+.st{display:flex;gap:6px;margin-bottom:18px}.st b{flex:1;text-align:center;padding:6px 2px;border:3px solid var(--dark);border-radius:999px;font:600 12px/16px var(--T);background:#fff}
+.st b.on{background:var(--red);color:#fff;border-color:var(--red)}.st b.ok{background:var(--yel)}
+.opt{display:flex;gap:10px;align-items:center;border:3px solid var(--dark);border-radius:12px;padding:12px;margin:8px 0;background:#fff;transition:background .2s}.opt:hover,.opt.on{background:var(--yel)}
+.ln{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:2px solid #e3d3bd}.ln .bar{width:56px;flex:none;aspect-ratio:3/5}.ln .bar b{font-size:11px;line-height:12px}.ln .bar span{display:none}.ln div{flex:1}
+.sum{background:#fff;border:3px solid var(--dark);border-radius:14px;padding:14px;margin-top:14px}.sum div{display:flex;justify-content:space-between;padding:3px 0}
+.okc{width:84px;height:84px;border-radius:50%;background:var(--yel);border:3px solid var(--dark);display:flex;align-items:center;justify-content:center;font:400 40px var(--H);margin:0 auto 14px}
+.toast{background:var(--dark);color:var(--cream);padding:12px 16px;border-radius:12px;border-left:8px solid var(--yel);font-weight:600}
+.hd{background:var(--red);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.hd .lg{font:400 24px/28px var(--H);color:#fff;text-decoration:none}
+.ib{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:none;border:0;cursor:pointer;position:relative;text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.ib:hover,.ib.h{background:var(--yel);color:var(--dark);transform:scale(1.08)}.ib:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ib svg,.ico{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.cn{position:absolute;top:2px;right:0;background:var(--yel);color:var(--dark);font:700 11px/18px var(--T);min-width:18px;height:18px;border-radius:9px;text-align:center}
+.mnav a,.mi{display:block;color:#fff;font:600 16px/20px var(--T);padding:9px 14px;border-radius:999px;text-decoration:none;transition:background .2s,color .2s}
+.mnav a:hover,.mi:hover,.mi.h{background:var(--yel);color:var(--dark)}.mnav a.on,.mi.on{box-shadow:inset 0 -3px 0 var(--yel)}
+.ft{background:var(--dark);color:var(--cream);padding:24px 16px;display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:14px}
+.ft b{font:400 16px var(--H);color:var(--yel);display:block;margin-bottom:4px}.ft a{color:var(--cream);display:block;padding:4px 0;text-decoration:none}.ft a:hover{color:var(--yel);text-decoration:underline}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;background:var(--stagei)}
+.tabs a{color:var(--stage);font:600 14px/18px var(--T);text-decoration:none;padding:8px 16px;border:2px solid var(--stage);border-radius:999px;transition:background .2s,color .2s}
+.tabs a:hover,.tabs a.on{background:var(--yel);color:var(--dark);border-color:var(--yel)}
+.fr{display:none;max-width:1100px;margin:16px auto;background:var(--cream);border:3px solid var(--dark);border-radius:14px;overflow:hidden}.fr.on{display:block}
+.fh{background:var(--red);color:#fff;padding:22px 24px}.fh h1{font:400 30px/36px var(--H);margin:0}.fh p{margin:4px 0 0}
+.sec{padding:22px 24px;border-bottom:3px solid var(--dark)}.sec:last-child{border:0}
+h2{font:400 22px/28px var(--H);color:var(--red);margin:0 0 4px}h3{font:700 17px/22px var(--T);margin:16px 0 8px}
+.n{color:var(--mut);font-size:14px;line-height:20px;margin:2px 0 10px}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.sw{border:3px solid var(--dark);border-radius:12px;overflow:hidden;background:#fff}.sw i{display:block;height:64px}.sw div{padding:8px 10px;font-size:13px;line-height:18px}.sw b{font:400 15px var(--H)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px}th,td{border-bottom:2px solid var(--dark);padding:8px;text-align:left;vertical-align:top;font-size:14px;line-height:20px}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin:8px 0}.cell{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.cell small{font-size:12px;color:var(--mut)}
+.img{width:230px;aspect-ratio:4/3;border:3px solid var(--dark);border-radius:12px;background:linear-gradient(135deg,var(--yel),var(--pink));display:flex;align-items:center;justify-content:center;font:400 14px var(--H);overflow:hidden;position:relative;cursor:pointer}
+.img.v{aspect-ratio:16/9;width:280px}.img.v::after{content:"▶";position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;transition:transform .2s,background .2s}
+.img span{transition:transform .3s}.img:hover span,.img.h span{transform:scale(1.15)}.img.v:hover::after,.img.v.h::after{transform:scale(1.15);background:var(--redh)}
+.gr{height:64px;border-radius:12px;border:3px solid var(--dark)}
+.tx{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;width:240px;padding:6px;border:3px solid var(--dark);border-radius:12px;background:#fff}.tx i{display:block;height:34px;border-radius:3px}
+.ic{display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;color:var(--dark);cursor:pointer;transition:color .2s,transform .2s}.ic svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.ic span{font:600 12px/16px var(--T)}.ic:hover,.ic.h{color:var(--red);transform:scale(1.1)}
+.ph{width:320px;max-width:100%;border:3px solid var(--dark);border-radius:20px;overflow:hidden;background:var(--cream)}
+.wd{width:100%;border:3px solid var(--dark);border-radius:12px;overflow:hidden;background:var(--cream)}
+.lay{width:200px;height:290px;border:3px solid var(--dark);border-radius:14px;position:relative;background:#fff;display:flex;gap:6px;padding:0 12px}.lay i{flex:1;background:#E4002B22;border-left:1px dashed var(--red);border-right:1px dashed var(--red)}
+.lay::before{content:"Cabecera";position:absolute;top:0;left:0;right:0;height:34px;background:var(--red);color:#fff;font:12px/34px var(--T);text-align:center}.lay::after{content:"Pie de página";position:absolute;bottom:0;left:0;right:0;height:34px;background:var(--dark);color:#fff;font:12px/34px var(--T);text-align:center}
+.lay.dk{width:360px;height:230px}.lay.dk i{margin:0 0}
+.mc{--c:var(--red);--t:#fff}
+#tz{position:relative;min-height:56px;margin-top:10px}
+footer{padding:18px;text-align:center;color:var(--stagei);font-size:13px}
+</style>
+</head>
+<body>
+<nav class="tabs"><a href="#guia" data-f="guia">1 · Guía de estilos</a><a href="#biblioteca" data-f="biblioteca">2 · Biblioteca de patrones</a><a href="#interacciones" data-f="interacciones">3 · Interacciones</a></nav>
+
+<!-- FRAME 1 -->
+<div class="fr" id="guia">
+<div class="fh"><h1>Frame 1 · Guía de estilos</h1><p>Sistema de diseño de Tony's Chocolonely para smartphone y desktop: colores, tipografía, íconos, imágenes y recursos gráficos.</p></div>
+<div class="sec"><h2>Logotipo y estilo visual</h2><p class="n">El estilo parte del logotipo y del empaque de la marca: tipografía slab de trazo grueso, colores primarios intensos y la tableta de chocolate con piezas desiguales como recurso gráfico.</p>
+<div class="row"><div class="cell"><div style="font:400 44px/48px var(--H);color:var(--red)">Tony's Chocolonely</div><small>Marca tipográfica de referencia. Reemplazar por el logotipo oficial al integrar el prototipo final.</small></div></div></div>
+<div class="sec"><h2>Colores</h2><p class="n">Valores aproximados al logotipo y al empaque; confirmar con el cuentagotas sobre el logotipo oficial.</p><div class="g" id="sw"></div>
+<p class="n">Texto blanco solo sobre rojo, azul, naranja y marrón. Texto marrón sobre amarillo, rosa y crema. Rojo = acción principal · Azul = enlaces y foco · Amarillo = destaque y hover.</p></div>
+<div class="sec"><h2>Tipografía</h2><p class="n">Equivalentes gratuitos de las tipografías de marca (Chocolateletter y ITC American Typewriter): <b>Alfa Slab One</b> para títulos y botones, <b>Zilla Slab</b> para el resto. Respaldo: Rockwell, Georgia, serif.</p>
+<div class="tw"><table><tr><th>Estilo</th><th>Fuente / variante</th><th>Smartphone</th><th>Desktop</th><th>Color</th><th>Ejemplo</th></tr>
+<tr><td>Título H1</td><td>Alfa Slab One</td><td>28 / 34 px</td><td>40 / 46 px</td><td>#2B1A12</td><td style="font:400 24px/28px var(--H)">Chocolates</td></tr>
+<tr><td>Subtítulo H2</td><td>Alfa Slab One</td><td>22 / 28 px</td><td>26 / 32 px</td><td>#E4002B</td><td style="font:400 22px/28px var(--H);color:var(--red)">Los favoritos</td></tr>
+<tr><td>Subtítulo H3</td><td>Zilla Slab Bold 700</td><td>18 / 24 px</td><td>20 / 26 px</td><td>#2B1A12</td><td style="font:700 18px/24px var(--T)">Sé parte del cambio</td></tr>
+<tr><td>Párrafo</td><td>Zilla Slab Regular 400</td><td>16 / 24 px</td><td>18 / 28 px</td><td>#2B1A12</td><td>Cacao trazable y pagos más justos.</td></tr>
+<tr><td>Hipervínculo</td><td>Zilla Slab SemiBold 600, subrayado</td><td>16 / 24 px</td><td>18 / 28 px</td><td>#1E4FC4 · hover #E4002B</td><td><a class="lk" href="#guia">Ver más</a></td></tr>
+<tr><td>Botón</td><td>Alfa Slab One</td><td>16 / 20 px</td><td>16 / 20 px</td><td>#FFFFFF</td><td><span class="bt" style="min-height:0;padding:8px 18px">Comprar</span></td></tr>
+<tr><td>Texto de ícono</td><td>Zilla Slab SemiBold 600</td><td>12 / 16 px</td><td>13 / 17 px</td><td>#2B1A12</td><td style="font:600 12px/16px var(--T)">Carrito</td></tr>
+<tr><td>Texto secundario</td><td>Zilla Slab Regular 400</td><td>13 / 17 px</td><td>14 / 20 px</td><td>#6B5A50</td><td style="font-size:13px;color:var(--mut)">180 g · S/ 26.90</td></tr></table></div></div>
+<div class="sec"><h2>Íconos</h2><p class="n">Trazo lineal de 2.3 px, extremos redondeados, 34 px (26 px en cabecera). Texto de apoyo en Zilla Slab SemiBold 12/16. Marrón #2B1A12; hover rojo #E4002B.</p><div class="row" id="icn"></div></div>
+<div class="sec"><h2>Imágenes y video</h2><p class="n">Borde marrón de 3 px, esquinas de 12 px, sin sombra. Proporciones: producto 4:5, banner 16:9, video 16:9 con botón de reproducción circular rojo de 52 px. Fondo de carga: degradado amarillo a rosa.</p>
+<div class="row"><div class="cell"><div class="img"><span>Foto de producto</span></div><small>Imagen 4:3</small></div><div class="cell"><div class="img v"><span>Video</span></div><small>Video 16:9</small></div></div></div>
+<div class="sec"><h2>Fondos, degradados y texturas</h2>
+<div class="g"><div><div class="gr" style="background:#FFF6E8"></div><p class="n">Fondo general · #FFF6E8</p></div><div><div class="gr" style="background:#E4002B"></div><p class="n">Cabecera · #E4002B</p></div><div><div class="gr" style="background:linear-gradient(135deg,#E4002B,#FF6A13)"></div><p class="n">Degradado 1 · #E4002B → #FF6A13, 135°</p></div><div><div class="gr" style="background:linear-gradient(135deg,#FFC72C,#FFA3C0)"></div><p class="n">Degradado 2 · #FFC72C → #FFA3C0, 135°</p></div></div>
+<h3>Textura: tableta desigual</h3><div class="tx" id="tx"></div><p class="n">Cuadrícula de 6 columnas con piezas de distinto tamaño, 3 px de separación y 3 px de radio, en rojo, azul, amarillo, rosa y naranja.</p></div>
+<div class="sec"><h2>Layout, espaciado y bordes</h2><div class="row"><div class="cell"><div class="lay"><i></i><i></i><i></i><i></i></div><small>Smartphone 390 px · 4 columnas</small></div><div class="cell"><div class="lay dk"><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Desktop 1280 px · 12 columnas</small></div>
+<div><p>Márgenes: 16 px (smartphone) · 48 px (desktop). Separación entre columnas: 14 px.</p><p>Escala de espaciado: 4 · 8 · 16 · 24 · 32 · 48 px.</p><p>Radios: 12 px (campos, imágenes) · 14 px (tarjetas) · 999 px (botones, chips).</p><p>Borde estándar: 3 px #2B1A12.</p></div></div></div>
+</div>
+
+<!-- FRAME 2 -->
+<div class="fr" id="biblioteca">
+<div class="fh"><h1>Frame 2 · Biblioteca de patrones</h1><p>Componentes reutilizables que se usan en los mockups de smartphone y desktop.</p></div>
+<div class="sec"><h2>Cabecera y menú de navegación</h2><p class="n">Cabecera roja fija en todas las pantallas. Smartphone: menú hamburguesa, logotipo, cuenta y carrito. Desktop: menú en línea.</p>
+<div class="row"><div class="cell"><div class="ph"><div class="hd"><span class="ib">M0</span><span class="lg" style="flex:1;text-align:center">Tony's</span><span class="ib">U0</span><span class="ib">C0</span></div></div><small>Smartphone · menú cerrado</small></div>
+<div class="cell"><div class="ph"><div class="hd" style="padding-bottom:4px"><span class="ib" id="x1"></span><span class="lg" style="flex:1;text-align:center">Tony's</span></div><div style="background:var(--red);padding:4px 12px 12px;display:flex;flex-direction:column"><a class="mi on">Chocolates</a><a class="mi">Comprar</a><a class="mi h">Nuestra misión (hover)</a><a class="mi">Comunidad</a></div></div><small>Smartphone · menú abierto</small></div></div>
+<div class="wd" style="margin-top:12px"><div class="hd"><span class="lg">Tony's</span><div class="mnav" style="display:flex;gap:4px;flex:1;margin-left:18px"><a class="on">Chocolates</a><a>Comprar</a><a>Nuestra misión</a><a>Comunidad</a><a>Mi cuenta</a></div><span class="ib" id="u1"></span><span class="ib" id="c1"></span></div></div><small class="n">Desktop · menú en línea con ítem activo subrayado en amarillo</small></div>
+<div class="sec"><h2>Botones y enlaces</h2><div class="row"><div class="cell"><a class="bt">Primario</a><small>Acción principal</small></div><div class="cell"><a class="bt s">Secundario</a><small>Acción alterna</small></div><div class="cell"><a class="bt y">Destacado</a><small>Invitación</small></div><div class="cell"><a class="bt d">Deshabilitado</a><small>No disponible</small></div><div class="cell"><a class="lk" href="#biblioteca">Ver todos los chocolates</a><small>Hipervínculo</small></div></div></div>
+<div class="sec"><h2>Tarjetas, chips y banner</h2><div class="row"><div style="width:190px"><a class="cat" style="--c:#1E4FC4;--t:#fff"><b>Barras de leche</b><span>Cremosas y suaves</span></a></div>
+<div style="width:190px"><a class="pc"><div class="bar" style="--c:#FF6A13"><b>Tony's</b><span>Milk Caramel Sea Salt</span></div><b>Milk Caramel Sea Salt</b><small>Leche, caramelo y sal marina</small><div class="pr">S/ 26.90</div></a></div>
+<div><span class="chip on">Todos</span><span class="chip">Con sal marina</span><span class="chip">Con frutos secos</span></div></div>
+<div class="wd" style="margin-top:12px;padding:16px;background:linear-gradient(135deg,#E4002B,#FF6A13);color:#fff"><div style="font:400 26px/32px var(--H)">Chocolate delicioso, 100% libre de esclavitud</div><p>Cada barra cuenta una historia.</p><a class="bt y">Ver chocolates</a></div><small class="n">Banner principal (hero)</small></div>
+<div class="sec"><h2>Formularios</h2><div class="row"><div style="width:250px"><label class="f"><span>Correo electrónico</span><input placeholder="nombre@correo.com"></label></div><div style="width:250px"><div class="opt on">◉ Tarjeta de crédito o débito</div><div class="opt">○ Yape</div></div><div style="width:250px"><div class="st"><b class="ok">1 Carrito</b><b class="on">2 Envío</b><b>3 Pago</b></div><div class="sum"><div><span>Subtotal</span><span>S/ 53.80</span></div><div><b>Total</b><b>S/ 63.80</b></div></div></div></div></div>
+<div class="sec"><h2>Mensajes y pie de página</h2><div class="toast" style="max-width:340px">¡Agregado al carrito!</div><div class="wd" style="margin-top:12px"><div class="ft"><div><b>Tony's</b><a>Nosotros</a><a>Nuestra misión</a></div><div><b>Tienda</b><a>Chocolates</a><a>Carrito</a></div><div><b>Comunidad</b><a>Newsletter</a><a>Mi cuenta</a></div></div></div></div>
+</div>
+
+<!-- FRAME 3 -->
+<div class="fr" id="interacciones">
+<div class="fh"><h1>Frame 3 · Interacciones</h1><p>Comportamiento de los componentes de la biblioteca. Pasa el mouse o toca cada elemento para ver su respuesta.</p></div>
+<div class="sec"><h2>Estados de los botones</h2><p class="n">Transición de 200 ms ease. En smartphone, el estado presionado reemplaza al hover.</p>
+<div class="row"><div class="cell"><a class="bt">Primario</a><small>Normal</small></div><div class="cell"><a class="bt h">Primario</a><small>Hover · #C20024, sube 2 px, sombra marrón</small></div><div class="cell"><a class="bt f">Primario</a><small>Foco · anillo azul 3 px</small></div><div class="cell"><a class="bt p">Primario</a><small>Presionado · #9B0020, escala 97%</small></div><div class="cell"><a class="bt d">Primario</a><small>Deshabilitado</small></div></div>
+<div class="row"><div class="cell"><a class="bt s">Secundario</a><small>Normal</small></div><div class="cell"><a class="bt s h">Secundario</a><small>Hover · relleno rojo</small></div><div class="cell"><a class="bt y">Destacado</a><small>Normal</small></div><div class="cell"><a class="bt y h">Destacado</a><small>Hover · naranja</small></div></div></div>
+<div class="sec"><h2>Enlaces, íconos, tarjetas e imágenes</h2>
+<div class="row"><div class="cell"><a class="lk" href="#interacciones">Ver más</a><small>Link · azul, subrayado 2 px</small></div><div class="cell"><a class="lk h" href="#interacciones">Ver más</a><small>Hover · rojo, subrayado 3 px</small></div>
+<div class="cell"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 13h11l2-9H6"/></svg><span>Carrito</span></div><small>Ícono · normal</small></div><div class="cell"><div class="ic h"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 13h11l2-9H6"/></svg><span>Carrito</span></div><small>Hover · rojo y escala 110%</small></div></div>
+<div class="row"><div class="cell" style="width:190px"><a class="pc"><div class="bar" style="--c:#1E4FC4"><b>Tony's</b><span>Milk Chocolate</span></div><b>Milk Chocolate</b><div class="pr">S/ 24.90</div></a><small>Tarjeta · normal</small></div><div class="cell" style="width:190px"><a class="pc h"><div class="bar" style="--c:#1E4FC4"><b>Tony's</b><span>Milk Chocolate</span></div><b>Milk Chocolate</b><div class="pr">S/ 24.90</div></a><small>Hover · sube 4 px, sombra, imagen +5%</small></div>
+<div class="cell"><div class="img"><span>Foto</span></div><small>Imagen · hover: zoom +15%</small></div><div class="cell"><div class="img v h"><span>Video</span></div><small>Video · hover: botón +15% y rojo oscuro</small></div></div></div>
+<div class="sec"><h2>Campos de formulario</h2><div class="row"><div class="cell"><input class="in" placeholder="nombre@correo.com" style="width:230px"><small>Normal · hover borde azul</small></div><div class="cell"><input class="in fc" value="nombre@correo.com" style="width:230px"><small>Foco · borde azul + halo</small></div><div class="cell"><input class="in er" value="nombre@" style="width:230px"><small style="color:var(--red);font-weight:600">Ingresa un correo válido</small><small>Error · borde rojo</small></div><div class="cell"><input class="in ds" value="No editable" disabled style="width:230px"><small>Deshabilitado</small></div></div></div>
+<div class="sec"><h2>Demos en vivo</h2>
+<div class="row"><div class="cell"><div class="ph" style="width:300px"><div class="hd"><button class="ib" id="mb" aria-label="Menú"></button><span class="lg" style="flex:1;text-align:center">Tony's</span></div><div id="mm" style="display:none;background:var(--red);padding:4px 12px 12px;flex-direction:column"><a class="mi on">Chocolates</a><a class="mi">Comprar</a><a class="mi">Nuestra misión</a><a class="mi">Comunidad</a></div></div><small>Menú móvil: toca ☰ para abrir y cerrar (el ícono cambia a ✕)</small></div>
+<div class="cell"><button class="bt" id="ad" style="font-family:var(--H)">Agregar al carrito</button><div id="tz"></div><small>Agregar al carrito: normal → cargando → agregado + mensaje</small></div></div></div>
+<div class="sec"><h2>Resumen de microinteracciones</h2><div class="tw"><table><tr><th>Elemento</th><th>Disparador</th><th>Respuesta del sistema</th><th>Duración</th></tr>
+<tr><td>Botón</td><td>Hover / toque</td><td>Cambia a tono oscuro, sube 2 px; al presionar se reduce al 97%</td><td>200 ms ease</td></tr>
+<tr><td>Hipervínculo</td><td>Hover</td><td>Pasa de azul a rojo y engrosa el subrayado</td><td>200 ms</td></tr>
+<tr><td>Ícono</td><td>Hover / toque</td><td>Fondo amarillo o color rojo, escala 110%</td><td>200 ms</td></tr>
+<tr><td>Tarjeta de producto</td><td>Hover</td><td>Sube 4 px con sombra marrón y la imagen crece 5%</td><td>200 ms</td></tr>
+<tr><td>Imagen / video</td><td>Hover</td><td>La imagen crece 15%; el botón de reproducir crece y oscurece</td><td>200-300 ms</td></tr>
+<tr><td>Campo de formulario</td><td>Foco / error</td><td>Borde azul con halo; en error, borde rojo y mensaje</td><td>200 ms</td></tr>
+<tr><td>Menú móvil</td><td>Toque en ☰</td><td>Despliega la lista y cambia a ✕</td><td>Inmediato</td></tr></table></div></div>
+</div>
+<footer>Sistema de diseño académico · colores aproximados e inspirados en la identidad de Tony's Chocolonely</footer>
+<script>
+const COL=[['Rojo principal','#E4002B',[228,0,43],'Acciones y cabecera'],['Rojo hover','#C20024',[194,0,36],'Hover de botón primario'],['Rojo presionado','#9B0020',[155,0,32],'Estado presionado'],['Azul','#1E4FC4',[30,79,196],'Enlaces y foco'],['Amarillo','#FFC72C',[255,199,44],'Destacados y hover'],['Rosa','#FFA3C0',[255,163,192],'Acentos y degradados'],['Naranja','#FF6A13',[255,106,19],'Acentos y hover amarillo'],['Marrón','#2B1A12',[43,26,18],'Texto y bordes'],['Texto secundario','#6B5A50',[107,90,80],'Precios y notas'],['Crema','#FFF6E8',[255,246,232],'Fondo general'],['Blanco','#FFFFFF',[255,255,255],'Tarjetas y texto sobre color']];
+document.getElementById('sw').innerHTML=COL.map(c=>`<div class="sw"><i style="background:${c[1]}"></i><div><b>${c[0]}</b><br>HEX ${c[1]}<br>RGB ${c[2].join(', ')}<br><span class="n">${c[3]}</span></div></div>`).join('');
+const IC={Menú:'<path d="M3 6h18M3 12h18M3 18h18"/>',Buscar:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',Carrito:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 13h11l2-9H6"/>',Cuenta:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',Cerrar:'<path d="M5 5l14 14M19 5L5 19"/>'};
+const sv=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
+document.getElementById('icn').innerHTML=Object.entries(IC).map(([n,p])=>`<div class="ic">${sv(p)}<span>${n}</span></div>`).join('');
+['x1','mb'].forEach(i=>document.getElementById(i).innerHTML=sv(IC.Menú));document.getElementById('x1').innerHTML=sv(IC.Cerrar);
+document.getElementById('u1').innerHTML=sv(IC.Cuenta);document.getElementById('c1').innerHTML=sv(IC.Carrito);
+document.querySelectorAll('.ib').forEach(e=>{if(['M0','U0','C0'].includes(e.textContent.trim())){const t=e.textContent;e.innerHTML=sv(t=='M0'?IC.Menú:t=='U0'?IC.Cuenta:IC.Carrito)}});
+const TC=['#E4002B','#1E4FC4','#FFC72C','#FFA3C0','#FF6A13','#E4002B','#FFA3C0','#FFC72C','#E4002B','#1E4FC4','#FF6A13','#FFC72C','#1E4FC4','#FF6A13','#FFA3C0','#E4002B','#FFC72C','#1E4FC4'];
+document.getElementById('tx').innerHTML=TC.map((c,i)=>`<i style="background:${c};${i%5==0?'grid-column:span 2':''}"></i>`).join('');
+let open=false;const mb=document.getElementById('mb'),mm=document.getElementById('mm');
+mb.onclick=()=>{open=!open;mm.style.display=open?'flex':'none';mb.innerHTML=sv(open?IC.Cerrar:IC.Menú)};
+const ad=document.getElementById('ad'),tz=document.getElementById('tz');
+ad.onclick=()=>{if(ad.disabled)return;ad.disabled=true;ad.classList.add('d');ad.textContent='Agregando…';tz.innerHTML='';
+setTimeout(()=>{ad.textContent='¡Agregado!';ad.classList.remove('d');ad.classList.add('y');tz.innerHTML='<div class="toast">¡Agregado al carrito! Total: 1 producto</div>';
+setTimeout(()=>{ad.disabled=false;ad.classList.remove('y');ad.textContent='Agregar al carrito';tz.innerHTML=''},2500)},900)};
+function show(){const id=location.hash.slice(1);const k=['guia','biblioteca','interacciones'].includes(id)?id:'guia';
+document.querySelectorAll('.fr').forEach(f=>f.classList.toggle('on',f.id==k));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.f==k));window.scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
